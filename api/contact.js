@@ -126,6 +126,7 @@ export default async function handler(req, res) {
 
   const formType = sanitize(body.formType, 48) || 'contact';
   const isConsulta = formType === 'consulta-gratuita';
+  const isWebinar = formType === 'webinar-odoo-20';
 
   const nombre = sanitize(body.nombre, 120);
   const email = sanitize(body.email, 160);
@@ -133,6 +134,9 @@ export default async function handler(req, res) {
   const telefono = sanitize(body.telefono, 60);
   const servicio = sanitize(body.servicio, 120);
   const mensaje = sanitize(body.mensaje, 4000);
+  const cargo = sanitize(body.cargo, 160);
+  const sistema = sanitize(body.sistema, 80);
+  const marketingOptIn = Boolean(body.marketingOptIn);
   // Response tokens are often 1–3k+ chars; truncating breaks siteverify (invalid-input-response).
   const turnstileToken = sanitize(body.turnstileToken, 32768);
 
@@ -145,7 +149,11 @@ export default async function handler(req, res) {
   const presupuesto = sanitize(body.presupuesto, 40);
   const notas = sanitize(body.notas, 4000);
 
-  if (isConsulta) {
+  if (isWebinar) {
+    if (!nombre || !email || !empresa || !cargo || !turnstileToken) {
+      return json(res, 400, { ok: false, message: 'Missing required fields' });
+    }
+  } else if (isConsulta) {
     if (!nombre || !email || !empresa || !turnstileToken) {
       return json(res, 400, { ok: false, message: 'Missing required fields' });
     }
@@ -169,8 +177,22 @@ export default async function handler(req, res) {
   let subject;
   let text;
 
-  if (isConsulta) {
-    subject = `[Zuma Consulta gratuita] ${nombre} — ${empresa}`;
+  if (isWebinar) {
+    subject = `[Webinar Odoo 20] ${nombre} / ${empresa}`;
+    text = [
+      'New webinar registration (Odoo 20 + IA)',
+      '',
+      `Name: ${nombre}`,
+      `Email: ${email}`,
+      `Company: ${empresa}`,
+      `Job title: ${cargo}`,
+      `Current system: ${sistema || 'N/A'}`,
+      `Marketing opt-in: ${marketingOptIn ? 'yes' : 'no'}`,
+      '',
+      `Submitted at: ${new Date().toISOString()}`,
+    ].join('\n');
+  } else if (isConsulta) {
+    subject = `[Zuma Consulta gratuita] ${nombre} / ${empresa}`;
     text = [
       'New free consultation lead (consulta gratuita)',
       '',
@@ -222,6 +244,47 @@ export default async function handler(req, res) {
       ok: false,
       message: sent.message || 'Failed to send email',
     });
+  }
+
+  if (isWebinar) {
+    const first = nombre.trim().split(/\s+/)[0] || 'hola';
+    const confirmSubject =
+      'Confirmación de inscripción | Odoo 20 + IA: tu empresa lista para 2027';
+    const confirmText = [
+      `Hola ${first},`,
+      '',
+      '¡Gracias por registrarte!',
+      '',
+      'Tu inscripción al webinar gratuito "Odoo 20 + IA: tu empresa lista para 2027" quedó confirmada.',
+      '',
+      'Fecha: 2 de febrero de 2027',
+      'Hora: 2:00 p. m. (hora de Costa Rica)',
+      'Modalidad: Modalidad virtual',
+      '',
+      'Te enviaremos el enlace de acceso y los recordatorios a este correo antes del evento.',
+      '',
+      'Si tienes alguna duda, responde a este mensaje.',
+      '',
+      'Organizan: Briffkase x Zuma Solutions',
+      '',
+      'Nos vemos en el webinar.',
+    ].join('\n');
+
+    const confirmed = await sendWithResend({
+      apiKey: resendApiKey,
+      from: resendFrom,
+      to: email,
+      subject: confirmSubject,
+      text: confirmText,
+      replyTo: notificationEmail,
+    });
+
+    if (!confirmed.success) {
+      return json(res, 502, {
+        ok: false,
+        message: confirmed.message || 'Failed to send confirmation email',
+      });
+    }
   }
 
   return json(res, 200, { ok: true });

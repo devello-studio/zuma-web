@@ -6,6 +6,7 @@ import { Nosotros } from "./components/Nosotros";
 import { Contacto } from "./components/Contacto";
 import { LeadCapture } from "./components/LeadCapture";
 import { ThankYou } from "./components/ThankYou";
+import { WebinarOdoo20 } from "./components/WebinarOdoo20";
 import { NotFound } from "./components/NotFound";
 
 export const router = createBrowserRouter([
@@ -28,5 +29,9 @@ export const router = createBrowserRouter([
   {
     path: "/gracias",
     Component: ThankYou,
+  },
+  {
+    path: "/webinar-odoo-20",
+    Component: WebinarOdoo20,
   },
 ]);
