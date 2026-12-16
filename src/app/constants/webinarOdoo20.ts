@@ -17,9 +17,9 @@ export const WEBINAR_EVENT = {
   ],
   speakers: [
     {
-      name: 'Christian Montero',
+      name: 'Christian Flores',
       role: 'Consultor Experto Odoo',
-      initials: 'CM',
+      initials: 'CF',
     },
     {
       name: 'Edgar Alcázar',
