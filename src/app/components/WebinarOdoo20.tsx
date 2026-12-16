@@ -254,8 +254,15 @@ export function WebinarOdoo20() {
             <div className="grid gap-8 sm:grid-cols-3">
               {WEBINAR_EVENT.speakers.map((speaker) => (
                 <div key={speaker.name} className="text-center">
-                  <div className="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full bg-orange-100 text-2xl font-semibold text-orange-700">
-                    {speaker.initials}
+                  <div className="mx-auto mb-4 h-28 w-28 overflow-hidden rounded-full bg-orange-100 ring-2 ring-orange-100">
+                    <img
+                      src={speaker.photo}
+                      alt={speaker.name}
+                      width={112}
+                      height={112}
+                      className="h-full w-full object-cover object-center"
+                      loading="lazy"
+                    />
                   </div>
                   <p className="font-semibold text-gray-900">{speaker.name}</p>
                   <p className="mt-1 text-sm text-gray-600">{speaker.role}</p>

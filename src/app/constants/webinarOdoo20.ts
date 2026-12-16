@@ -20,16 +20,19 @@ export const WEBINAR_EVENT = {
       name: 'Christian Flores',
       role: 'Consultor Experto Odoo',
       initials: 'CF',
+      photo: '/christian_flores.jpg',
     },
     {
       name: 'Edgar Alcázar',
       role: 'Director de Tecnología, Zuma Solutions',
       initials: 'EA',
+      photo: '/edgar_alcazar.png',
     },
     {
       name: 'Javier Zúñiga',
       role: 'Gerente General, Briffkase',
       initials: 'JZ',
+      photo: '/javier_zuniga.png',
     },
   ],
 } as const;
