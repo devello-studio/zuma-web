@@ -10,6 +10,7 @@ import {
 import { LogoLight, LogoMarkLight } from './LogoLight';
 import { applyPageMeta } from '../seo/applyMeta';
 import { canonicalUrlForPath } from '../seo/pageMeta';
+import { useLanguage } from '../contexts/LanguageContext';
 import {
   WEBINAR_EVENT,
   WEBINAR_PATH,
@@ -41,6 +42,7 @@ function pushDataLayer(payload: Record<string, unknown>) {
 }
 
 export function WebinarOdoo20() {
+  const { language } = useLanguage();
   const [form, setForm] = useState<FormState>(INITIAL);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -129,6 +131,7 @@ export function WebinarOdoo20() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           formType: 'webinar-odoo-20',
+          language,
           nombre: form.nombre,
           email: form.email,
           empresa: form.empresa,

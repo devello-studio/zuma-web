@@ -9,7 +9,7 @@ import {
 import { WhatsAppGlyph } from './WhatsAppGlyph';
 
 export function Contacto() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
   const turnstileWidgetIdRef = useRef<string | null>(null);
   const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
@@ -109,6 +109,7 @@ export function Contacto() {
         },
         body: JSON.stringify({
           ...formData,
+          language,
           turnstileToken,
         }),
       });

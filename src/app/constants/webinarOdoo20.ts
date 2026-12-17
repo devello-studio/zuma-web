@@ -48,30 +48,58 @@ export const WEBINAR_SYSTEM_OPTIONS = [
 ] as const;
 
 /**
- * Participant confirmation email. Replace with marketing's final copy if they send a different doc.
+ * Participant confirmation email copy (kept in sync with api/contact.js).
+ * Client emails follow the visitor language; Zuma notifications stay in Spanish.
  */
-export function webinarConfirmationEmail(nombre: string) {
-  const first = nombre.trim().split(/\s+/)[0] || 'hola';
-  const subject = `Confirmación de inscripción | ${WEBINAR_EVENT.title}`;
-  const text = [
-    `Hola ${first},`,
-    '',
-    '¡Gracias por registrarte!',
-    '',
-    `Tu inscripción al webinar gratuito "${WEBINAR_EVENT.title}" quedó confirmada.`,
-    '',
-    `Fecha: ${WEBINAR_EVENT.dateLabel}`,
-    `Hora: ${WEBINAR_EVENT.timeLabel} (hora de Costa Rica)`,
-    `Modalidad: ${WEBINAR_EVENT.formatLabel}`,
-    '',
-    'Te enviaremos el enlace de acceso y los recordatorios a este correo antes del evento.',
-    '',
-    'Si tienes alguna duda, responde a este mensaje.',
-    '',
-    `Organizan: ${WEBINAR_EVENT.organizers}`,
-    '',
-    'Nos vemos en el webinar.',
-  ].join('\n');
+export function webinarConfirmationEmail(nombre: string, language: 'es_CR' | 'en_US' = 'es_CR') {
+  const first =
+    nombre.trim().split(/\s+/)[0] || (language === 'en_US' ? 'there' : 'hola');
 
-  return { subject, text };
+  if (language === 'en_US') {
+    return {
+      subject: `Registration confirmation | ${WEBINAR_EVENT.title}`,
+      text: [
+        `Hi ${first},`,
+        '',
+        'Thank you for registering!',
+        '',
+        `Your registration for the free webinar "${WEBINAR_EVENT.title}" is confirmed.`,
+        '',
+        'Date: February 2, 2027',
+        'Time: 2:00 p.m. (Costa Rica time)',
+        'Format: Virtual',
+        '',
+        'We will send the access link and reminders to this email before the event.',
+        '',
+        'If you have any questions, just reply to this message.',
+        '',
+        `Organized by: ${WEBINAR_EVENT.organizers}`,
+        '',
+        'See you at the webinar.',
+      ].join('\n'),
+    };
+  }
+
+  return {
+    subject: `Confirmación de inscripción | ${WEBINAR_EVENT.title}`,
+    text: [
+      `Hola ${first},`,
+      '',
+      '¡Gracias por registrarte!',
+      '',
+      `Tu inscripción al webinar gratuito "${WEBINAR_EVENT.title}" quedó confirmada.`,
+      '',
+      `Fecha: ${WEBINAR_EVENT.dateLabel}`,
+      `Hora: ${WEBINAR_EVENT.timeLabel} (hora de Costa Rica)`,
+      'Modalidad: Virtual',
+      '',
+      'Te enviaremos el enlace de acceso y los recordatorios a este correo antes del evento.',
+      '',
+      'Si tienes alguna duda, responde a este mensaje.',
+      '',
+      `Organizan: ${WEBINAR_EVENT.organizers}`,
+      '',
+      'Nos vemos en el webinar.',
+    ].join('\n'),
+  };
 }

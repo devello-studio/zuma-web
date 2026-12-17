@@ -281,6 +281,7 @@ export function LeadCapture() {
         },
         body: JSON.stringify({
           formType: 'consulta-gratuita',
+          language,
           nombre: formData.nombre,
           email: formData.email,
           telefono: formData.telefono,
